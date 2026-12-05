@@ -63,7 +63,7 @@ export default function HashGenerator() {
               setResults(null);
             }}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium ${
-              mode === m ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              mode === m ? "bg-[#14140F] text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             {m === "text" ? "Hash text" : "Hash file"}

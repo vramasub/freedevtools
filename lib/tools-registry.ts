@@ -5,6 +5,8 @@ export interface ToolMeta {
   title: string;
   shortTitle: string;
   description: string;
+  /** One plain line, used above the tool, on the homepage and in search. */
+  summary: string;
   category: ToolCategory;
   icon: string;
 }
@@ -24,6 +26,7 @@ export const categoryOrder: ToolCategory[] = ["data", "text", "image", "pdf", "u
 export const tools: ToolMeta[] = [
   {
     slug: "csv-to-json",
+    summary: "Turn spreadsheet rows into a JSON array",
     title: "CSV to JSON Converter",
     shortTitle: "CSV to JSON",
     description:
@@ -33,6 +36,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "json-to-csv",
+    summary: "Turn a JSON array into a spreadsheet file",
     title: "JSON to CSV Converter",
     shortTitle: "JSON to CSV",
     description:
@@ -42,6 +46,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "json-to-yaml",
+    summary: "Rewrite JSON as readable YAML",
     title: "JSON to YAML Converter",
     shortTitle: "JSON to YAML",
     description:
@@ -51,6 +56,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "yaml-to-json",
+    summary: "Turn YAML config into JSON",
     title: "YAML to JSON Converter",
     shortTitle: "YAML to JSON",
     description:
@@ -60,6 +66,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "xml-to-json",
+    summary: "Turn XML documents into JSON",
     title: "XML to JSON Converter",
     shortTitle: "XML to JSON",
     description:
@@ -69,6 +76,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "json-to-xml",
+    summary: "Turn JSON objects into XML",
     title: "JSON to XML Converter",
     shortTitle: "JSON to XML",
     description:
@@ -78,6 +86,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "json-formatter",
+    summary: "Tidy, minify and check JSON",
     title: "JSON Formatter & Validator",
     shortTitle: "JSON Formatter",
     description:
@@ -87,6 +96,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "compress-png",
+    summary: "Make PNG screenshots and icons smaller",
     title: "Compress PNG",
     shortTitle: "Compress PNG",
     description:
@@ -96,6 +106,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "compress-jpg",
+    summary: "Make JPG photos smaller",
     title: "Compress JPG",
     shortTitle: "Compress JPG",
     description:
@@ -105,6 +116,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "resize-image",
+    summary: "Change the width and height of an image",
     title: "Resize Image",
     shortTitle: "Resize Image",
     description:
@@ -114,6 +126,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "png-to-webp",
+    summary: "Convert PNG images to WebP",
     title: "PNG to WebP Converter",
     shortTitle: "PNG to WebP",
     description:
@@ -123,6 +136,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "jpg-to-webp",
+    summary: "Convert JPG images to WebP",
     title: "JPG to WebP Converter",
     shortTitle: "JPG to WebP",
     description:
@@ -132,6 +146,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "webp-to-png",
+    summary: "Convert WebP images to PNG",
     title: "WebP to PNG Converter",
     shortTitle: "WebP to PNG",
     description:
@@ -141,6 +156,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "image-converter",
+    summary: "Switch images between common formats",
     title: "Image Format Converter",
     shortTitle: "Image Converter",
     description:
@@ -150,6 +166,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "merge-pdf",
+    summary: "Combine several PDFs into one",
     title: "Merge PDF Files",
     shortTitle: "Merge PDF",
     description:
@@ -159,6 +176,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "split-pdf",
+    summary: "Pull pages out of a PDF",
     title: "Split PDF",
     shortTitle: "Split PDF",
     description:
@@ -168,6 +186,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "images-to-pdf",
+    summary: "Put images into a single PDF",
     title: "Images to PDF",
     shortTitle: "Images to PDF",
     description:
@@ -177,6 +196,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "word-to-pdf",
+    summary: "Turn a Word document into a PDF",
     title: "Word to PDF Converter",
     shortTitle: "Word to PDF",
     description:
@@ -186,6 +206,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "pdf-to-word",
+    summary: "Turn a PDF into an editable Word file",
     title: "PDF to Word Converter",
     shortTitle: "PDF to Word",
     description:
@@ -195,6 +216,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "uuid-generator",
+    summary: "Create unique identifiers",
     title: "UUID Generator",
     shortTitle: "UUID Generator",
     description:
@@ -204,6 +226,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "hash-generator",
+    summary: "Calculate checksums for text and files",
     title: "Hash Generator",
     shortTitle: "Hash Generator",
     description:
@@ -213,6 +236,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "base64-encode-decode",
+    summary: "Convert text to Base64 and back",
     title: "Base64 Encode / Decode",
     shortTitle: "Base64 Encode/Decode",
     description:
@@ -222,6 +246,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "jwt-decoder",
+    summary: "Read the contents of a token",
     title: "JWT Decoder",
     shortTitle: "JWT Decoder",
     description:
@@ -231,6 +256,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "regex-tester",
+    summary: "Try a regular expression against sample text",
     title: "Regex Tester",
     shortTitle: "Regex Tester",
     description:
@@ -240,6 +266,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "log-analyzer",
+    summary: "Find patterns and errors in log files",
     title: "Log Analyzer",
     shortTitle: "Log Analyzer",
     description:
@@ -249,6 +276,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "word-counter",
+    summary: "Count words and characters",
     title: "Word & Character Counter",
     shortTitle: "Word Counter",
     description:
@@ -258,6 +286,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "case-converter",
+    summary: "Change text between upper, lower and other cases",
     title: "Case Converter",
     shortTitle: "Case Converter",
     description:
@@ -267,6 +296,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "lorem-ipsum-generator",
+    summary: "Create placeholder text",
     title: "Lorem Ipsum Generator",
     shortTitle: "Lorem Ipsum",
     description:
@@ -276,6 +306,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "password-generator",
+    summary: "Create strong random passwords",
     title: "Password Generator",
     shortTitle: "Password Generator",
     description:
@@ -285,6 +316,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "color-picker",
+    summary: "Pick a colour and copy its codes",
     title: "Color Picker & HEX to RGB Converter",
     shortTitle: "Color Picker",
     description:
@@ -294,6 +326,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "unix-timestamp-converter",
+    summary: "Convert timestamps to dates and back",
     title: "Unix Timestamp Converter",
     shortTitle: "Unix Timestamp",
     description:
@@ -303,6 +336,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "time-zone-converter",
+    summary: "Compare times across time zones",
     title: "Time Zone Converter & Meeting Planner",
     shortTitle: "Time Zone Converter",
     description:
@@ -312,6 +346,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "qr-code-generator",
+    summary: "Make a QR code from a link or text",
     title: "QR Code Generator",
     shortTitle: "QR Code Generator",
     description:
@@ -321,6 +356,7 @@ export const tools: ToolMeta[] = [
   },
   {
     slug: "url-encoder-decoder",
+    summary: "Encode or decode text for web addresses",
     title: "URL Encoder / Decoder",
     shortTitle: "URL Encode/Decode",
     description:

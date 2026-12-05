@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { guides } from "@/lib/guides-registry";
 import type { ToolMeta } from "@/lib/tools-registry";
 import { categoryLabels } from "@/lib/tools-registry";
-import { categoryTheme } from "@/lib/theme";
-import { toolIcons } from "@/lib/tool-icons";
 import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from "@/lib/seo";
 import FAQSection, { type FAQItem } from "@/components/tools/FAQSection";
 import RelatedTools from "@/components/tools/RelatedTools";
@@ -24,15 +23,13 @@ export default function ToolPageTemplate({
   faq,
   children,
 }: ToolPageTemplateProps) {
-  const theme = categoryTheme[tool.category];
-  const Icon = toolIcons[tool.icon];
+  const relatedGuides = guides.filter((guide) => guide.relatedTools.includes(tool.slug));
   const bodyFont = { fontFamily: "var(--font-ibm-plex-sans)" };
   const displayFont = { fontFamily: "var(--font-space-grotesk)" };
-  const monoFont = { fontFamily: "var(--font-jetbrains-mono)" };
 
   return (
     <div className="bg-[#FAF9F5]">
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSoftwareApplicationSchema(tool)) }}
@@ -41,37 +38,47 @@ export default function ToolPageTemplate({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema(tool)) }}
         />
-        <div className="flex items-center gap-3">
-          <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white ${theme.gradient}`}
-          >
-            <Icon size={22} />
-          </span>
-          <span
-            className={`inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-semibold ${theme.chipBg} ${theme.chipText}`}
-            style={monoFont}
-          >
+        <nav aria-label="Breadcrumb" className="text-sm text-[#5C5B54]" style={bodyFont}>
+          <Link href="/tools" className="hover:text-[#14140F]">
             {categoryLabels[tool.category]}
-          </span>
-        </div>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#14140F]" style={displayFont}>
+          </Link>
+          {" / "}
+          {tool.shortTitle}
+        </nav>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight text-[#14140F]" style={displayFont}>
           {tool.title}
         </h1>
-        <p className="mt-3 text-base leading-7 text-[#14140F]/70" style={bodyFont}>
-          {intro}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1" style={bodyFont}>
+          <p className="text-base text-[#14140F]/80">{tool.summary}</p>
+          <p className="flex items-center gap-2 text-sm text-[#0B6650]">
+            <span className="h-2 w-2 rounded-sm bg-[#0E7A5F]" aria-hidden="true" />
+            Stays on your device
+          </p>
+        </div>
 
-        <p className="mt-4 flex items-center gap-2 text-sm text-[#0E7A5F]" style={bodyFont}>
-          <ShieldCheck size={16} />
-          Processed entirely in your browser — your files are never uploaded anywhere.
-        </p>
-
-        <div className="mt-8">{children}</div>
+        <div className="mt-6">{children}</div>
 
         <AdSlot slotId="tool-page-mid" className="my-10" />
 
+        <section aria-labelledby="about-heading" className="mt-4 max-w-2xl">
+          <h2 id="about-heading" className="text-xl font-semibold text-[#14140F]" style={displayFont}>
+            About this tool
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-[#14140F]/75" style={bodyFont}>
+            {intro}
+          </p>
+          {relatedGuides.map((guide) => (
+            <p key={guide.slug} className="mt-3 text-sm" style={bodyFont}>
+              Read the guide:{" "}
+              <Link href={`/guides/${guide.slug}`} className="font-medium text-[#0B6650] underline">
+                {guide.title}
+              </Link>
+            </p>
+          ))}
+        </section>
+
         {steps.length > 0 && (
-          <section aria-labelledby="how-it-works-heading" className="mt-4">
+          <section aria-labelledby="how-it-works-heading" className="mt-10">
             <h2 id="how-it-works-heading" className="text-xl font-semibold text-[#14140F]" style={displayFont}>
               How to use this tool
             </h2>

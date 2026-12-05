@@ -14,7 +14,7 @@ export default function JsonToCsvPage() {
       intro="JSON is the default format for most APIs, but spreadsheets, reporting tools, and non-technical teammates usually expect CSV. This free JSON to CSV converter takes a JSON array of objects — the most common shape for API responses and exported data — and turns it into a CSV file you can open directly in Excel, Google Sheets, or any spreadsheet tool. Object keys become column headers automatically, so as long as your JSON objects share a consistent set of fields, the output lines up into a clean table. Like every tool on this site, the conversion runs entirely in your browser, so you can convert JSON containing sensitive records without it ever leaving your device."
       steps={[
         "Paste a JSON array of objects into the left box, or upload a .json file.",
-        "Click Convert.",
+        "The result updates as you type.",
         "Copy the CSV output or download it as a .csv file.",
       ]}
       faq={[

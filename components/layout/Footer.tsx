@@ -26,7 +26,7 @@ export default function Footer() {
                     <li key={tool.slug}>
                       <Link
                         href={`/tools/${tool.slug}`}
-                        className={`text-sm text-[#14140F]/60 ${theme.linkHover}`}
+                        className={`text-sm text-[#5C5B54] ${theme.linkHover}`}
                       >
                         {tool.shortTitle}
                       </Link>
@@ -41,19 +41,19 @@ export default function Footer() {
             <h3 className="text-sm font-semibold text-[#14140F]">Company</h3>
             <ul className="mt-3 space-y-2">
               <li>
-                <Link href="/about" className="text-sm text-[#14140F]/60 hover:text-[#14140F]">
+                <Link href="/about" className="text-sm text-[#5C5B54] hover:text-[#14140F]">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-[#14140F]/60 hover:text-[#14140F]">
+                <Link href="/contact" className="text-sm text-[#5C5B54] hover:text-[#14140F]">
                   Contact
                 </Link>
               </li>
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="text-sm text-[#14140F]/60 hover:text-[#14140F]"
+                  className="text-sm text-[#5C5B54] hover:text-[#14140F]"
                 >
                   Privacy Policy
                 </Link>
@@ -61,7 +61,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/terms-of-service"
-                  className="text-sm text-[#14140F]/60 hover:text-[#14140F]"
+                  className="text-sm text-[#5C5B54] hover:text-[#14140F]"
                 >
                   Terms of Service
                 </Link>
@@ -70,10 +70,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#14140F]/10 pt-6 text-sm text-[#14140F]/50 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#14140F]/10 pt-6 text-sm text-[#5C5B54] sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All processing happens in your
-            browser — your files are never uploaded.
+            &copy; {new Date().getFullYear()} {siteConfig.name}. Your files are processed in your browser.
           </p>
         </div>
       </div>

@@ -1,92 +1,100 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, ArrowRight } from "lucide-react";
-import { categoryLabels, categoryOrder, getToolsByCategory, tools } from "@/lib/tools-registry";
+import { categoryLabels, categoryOrder, getToolBySlug, getToolsByCategory, tools } from "@/lib/tools-registry";
 import { categoryTheme } from "@/lib/theme";
-import { toolIcons } from "@/lib/tool-icons";
 import { buildOrganizationSchema } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 import AdSlot from "@/components/layout/AdSlot";
-import HeroDemo from "@/components/home/HeroDemo";
+import CsvDemo from "@/components/home/CsvDemo";
 
-const categories = categoryOrder;
+export const metadata: Metadata = { alternates: { canonical: siteConfig.url } };
+
+const popular = [
+  "csv-to-json",
+  "json-formatter",
+  "compress-png",
+  "merge-pdf",
+  "jwt-decoder",
+  "base64-encode-decode",
+].map((slug) => getToolBySlug(slug)!);
+
+const displayFont = { fontFamily: "var(--font-space-grotesk)" };
 
 export default function Home() {
   return (
-    <div>
+    <div className="bg-[#FAF9F5] text-[#14140F]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationSchema()) }}
       />
-      <section className="border-b border-[#14140F]/10 bg-[#FAF9F5]">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-          <div>
-            <h1
-              className="text-4xl font-semibold leading-[1.05] tracking-tight text-[#14140F] sm:text-6xl"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 xl:grid-cols-2 xl:items-center">
+        <div>
+          <h1 className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-6xl" style={displayFont}>
+            Convert your files. Upload nothing
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-7 text-[#14140F]/75">
+            {tools.length} free tools for CSV, JSON, images and PDF that run in your browser
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <Link
+              href="/tools/csv-to-json"
+              className="inline-flex h-12 items-center rounded-lg bg-[#14140F] px-5 text-sm font-semibold text-white hover:bg-[#14140F]/85"
             >
-              Convert anything.
-              <br />
-              Upload nothing.
-            </h1>
-            <p
-              className="mt-5 max-w-lg text-lg leading-7 text-[#14140F]/70"
-              style={{ fontFamily: "var(--font-ibm-plex-sans)" }}
-            >
-              {tools.length} free tools for CSV, JSON, PNG, PDF, and more, reshaped instantly in
-              your browser. No server ever sees your file.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/tools"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-3 text-sm font-semibold text-[#FAF9F5] transition-colors hover:bg-[#14140F]/85"
-              >
-                Browse all tools
-              </Link>
-              <span className="flex items-center gap-2 text-sm text-[#14140F]/60">
-                <ShieldCheck size={16} className="text-[#0E7A5F]" />
-                Nothing is ever uploaded
-              </span>
-            </div>
+              Convert a CSV
+            </Link>
+            <span className="flex items-center gap-2 text-sm text-[#0B6650]">
+              <span className="h-2 w-2 rounded-sm bg-[#0E7A5F]" aria-hidden="true" />
+              Stays on your device
+            </span>
           </div>
-          <HeroDemo />
         </div>
+        <CsvDemo />
       </section>
 
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        {categories.map((category) => {
-          const theme = categoryTheme[category];
-          return (
-            <section key={category} className="mb-12">
-              <h2 className="text-xl font-semibold text-slate-900">{categoryLabels[category]}</h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {getToolsByCategory(category).map((tool) => {
-                  const Icon = toolIcons[tool.icon];
-                  return (
-                    <Link
-                      key={tool.slug}
-                      href={`/tools/${tool.slug}`}
-                      className={`group flex flex-col justify-between rounded-xl border border-slate-200 p-5 transition-colors hover:shadow-sm ${theme.hoverBorder} ${theme.hoverBg}`}
-                    >
-                      <div>
-                        <span
-                          className={`flex h-10 w-10 items-center justify-center rounded-lg text-white ${theme.gradient}`}
-                        >
-                          <Icon size={20} />
-                        </span>
-                        <h3 className="mt-3 font-semibold text-slate-900">{tool.shortTitle}</h3>
-                        <p className="mt-1.5 text-sm leading-6 text-slate-600">{tool.description}</p>
-                      </div>
-                      <span className={`mt-4 flex items-center gap-1 text-sm font-medium ${theme.chipText}`}>
-                        Open tool <ArrowRight size={14} />
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <section>
+          <h2 className="text-xl font-medium" style={displayFont}>Popular tools</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {popular.map((tool) => (
+              <li key={tool.slug}>
+                <Link
+                  href={`/tools/${tool.slug}`}
+                  className="block h-full rounded-xl border border-[#14140F]/10 bg-white px-5 py-4 hover:border-[#0E7A5F]"
+                >
+                  <span className="block font-semibold">{tool.shortTitle}</span>
+                  <span className="mt-1 block text-sm text-[#5C5B54]">{tool.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <AdSlot slotId="homepage-bottom" className="mt-4" />
+        <section className="mt-12">
+          <h2 className="text-xl font-medium" style={displayFont}>All {tools.length} tools</h2>
+          {categoryOrder.map((category) => (
+            <div key={category} className="mt-4 border-t border-[#14140F]/10 pt-4">
+              <h3 className="flex items-center gap-2.5 text-sm font-semibold">
+                <span className={`h-1.5 w-1.5 rounded-full ${categoryTheme[category].gradient}`} />
+                {categoryLabels[category]}
+              </h3>
+              <ul className="mt-2 grid grid-cols-2 gap-1 sm:grid-cols-3 xl:grid-cols-5">
+                {getToolsByCategory(category).map((tool) => (
+                  <li key={tool.slug}>
+                    <Link
+                      href={`/tools/${tool.slug}`}
+                      title={tool.summary}
+                      className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[#14140F]/5"
+                    >
+                      {tool.shortTitle}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <AdSlot slotId="homepage-bottom" className="mt-10" />
       </div>
     </div>
   );

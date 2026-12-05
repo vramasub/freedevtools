@@ -11,10 +11,10 @@ export default function CsvToJsonPage() {
   return (
     <ToolPageTemplate
       tool={tool}
-      intro="Converting CSV to JSON is a common step when moving spreadsheet data into a web app, API, or NoSQL database — most JSON-based systems can't read comma-separated values directly. This free CSV to JSON converter handles that conversion entirely in your browser: paste CSV data or upload a .csv file, and get clean, formatted JSON back instantly. The first row is used as column headers and becomes the key names in each JSON object, and values that look like numbers or booleans are automatically converted to their proper JSON types rather than staying as quoted strings. Because nothing is uploaded to a server, it's safe to use with spreadsheets containing customer records, financial data, or anything else you wouldn't want to send to a third party."
+      intro="Converting CSV to JSON is a common step when moving spreadsheet data into a web app, API, or NoSQL database — most JSON-based systems can't read comma-separated values directly. This free CSV to JSON converter handles that conversion entirely in your browser: paste CSV data or upload a .csv file, and get clean, formatted JSON back instantly. The first row is used as column headers and becomes the key names in each JSON object, and numbers and booleans are converted to their proper JSON types, while values with leading zeros or very long IDs stay as text. Because nothing is uploaded to a server, it's safe to use with spreadsheets containing customer records, financial data, or anything else you wouldn't want to send to a third party."
       steps={[
         "Paste your CSV text into the left box, or click \"Upload file\" to load a .csv file.",
-        "Click Convert.",
+        "The JSON updates as you type. Change the delimiter or type detection if you need to.",
         "Copy the JSON output or download it as a .json file.",
       ]}
       faq={[
@@ -26,7 +26,7 @@ export default function CsvToJsonPage() {
         {
           question: "Are numbers and booleans converted automatically?",
           answer:
-            "Yes, values that look like numbers are converted to JSON numbers rather than staying as strings, using automatic type detection.",
+            "Yes, when nothing is lost. Values with leading zeros (such as 007 or a phone number), very long IDs and numbers such as 1.50 stay as text. You can also switch type detection off.",
         },
         {
           question: "Is there a file size limit?",

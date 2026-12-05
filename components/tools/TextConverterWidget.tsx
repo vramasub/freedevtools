@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { Check, Copy, Download, Upload, Wand2 } from "lucide-react";
 import { downloadText } from "@/lib/download";
 
@@ -13,7 +13,11 @@ interface TextConverterWidgetProps {
   outputFilename: string;
   outputMime?: string;
   convert: (input: string) => string;
+  options?: ReactNode;
 }
+
+// Above this size, converting on every keystroke would make typing stutter.
+const LIVE_LIMIT = 500_000;
 
 export default function TextConverterWidget({
   inputLabel,
@@ -24,22 +28,24 @@ export default function TextConverterWidget({
   outputFilename,
   outputMime = "text/plain",
   convert,
+  options,
 }: TextConverterWidgetProps) {
   const [input, setInput] = useState("");
-  const [output, setOutput] = useState("");
-  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const deferred = useDeferredValue(input);
+  const isLarge = input.length > LIVE_LIMIT;
+  const [manual, setManual] = useState<{ input: string; convert: typeof convert } | null>(null);
+  const manualInput = manual?.input === input && manual.convert === convert ? input : "";
+  const source = isLarge ? manualInput : deferred;
 
-  function handleConvert() {
+  const { output, error } = useMemo(() => {
+    if (!source.trim()) return { output: "", error: null };
     try {
-      const result = convert(input);
-      setOutput(result);
-      setError(null);
+      return { output: convert(source), error: null };
     } catch (err) {
-      setError((err as Error).message);
-      setOutput("");
+      return { output: "", error: (err as Error).message };
     }
-  }
+  }, [source, convert]);
 
   function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -59,9 +65,10 @@ export default function TextConverterWidget({
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+      {options && <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2">{options}</div>}
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <div className="mb-1.5 flex items-center justify-between">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3">
             <label htmlFor="converter-input" className="text-sm font-medium text-slate-700">
               {inputLabel}
             </label>
@@ -69,14 +76,14 @@ export default function TextConverterWidget({
               {sample && (
                 <button
                   type="button"
-                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                  className="min-h-9 px-1 text-sm font-medium text-[#0B6650] hover:text-[#14140F]"
                   onClick={() => setInput(sample)}
                 >
                   Load sample
                 </button>
               )}
               {uploadAccept && (
-                <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700">
+                <label className="flex min-h-9 cursor-pointer items-center gap-1 px-1 text-sm focus-within:outline-2 font-medium text-[#0B6650] hover:text-[#14140F]">
                   <Upload size={12} />
                   Upload file
                   <input
@@ -91,7 +98,7 @@ export default function TextConverterWidget({
           </div>
           <textarea
             id="converter-input"
-            className="h-64 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="h-64 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
             placeholder={inputPlaceholder}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -100,7 +107,7 @@ export default function TextConverterWidget({
         </div>
 
         <div>
-          <div className="mb-1.5 flex items-center justify-between">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3">
             <label htmlFor="converter-output" className="text-sm font-medium text-slate-700">
               {outputLabel}
             </label>
@@ -109,7 +116,7 @@ export default function TextConverterWidget({
                 type="button"
                 disabled={!output}
                 onClick={handleCopy}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex min-h-9 items-center gap-1 px-1 text-sm font-medium text-[#0B6650] hover:text-[#14140F] disabled:cursor-not-allowed disabled:text-slate-400"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? "Copied" : "Copy"}
@@ -118,7 +125,7 @@ export default function TextConverterWidget({
                 type="button"
                 disabled={!output}
                 onClick={() => downloadText(output, outputFilename, outputMime)}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex min-h-9 items-center gap-1 px-1 text-sm font-medium text-[#0B6650] hover:text-[#14140F] disabled:cursor-not-allowed disabled:text-slate-400"
               >
                 <Download size={12} />
                 Download
@@ -142,15 +149,16 @@ export default function TextConverterWidget({
         </p>
       )}
 
-      <button
-        type="button"
-        onClick={handleConvert}
-        disabled={!input.trim()}
-        className="mt-4 flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-      >
-        <Wand2 size={16} />
-        Convert
-      </button>
+      {isLarge && (
+        <button
+          type="button"
+          onClick={() => setManual({ input, convert })}
+          className="mt-4 flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14140F]/85"
+        >
+          <Wand2 size={16} />
+          Convert large input
+        </button>
+      )}
     </div>
   );
 }

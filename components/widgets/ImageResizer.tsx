@@ -97,7 +97,7 @@ export default function ImageResizer() {
                 min={1}
                 value={width}
                 onChange={(e) => handleWidthChange(Number(e.target.value))}
-                className="mt-1 w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="mt-1 w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
               />
             </div>
             <div>
@@ -110,7 +110,7 @@ export default function ImageResizer() {
                 min={1}
                 value={height}
                 onChange={(e) => handleHeightChange(Number(e.target.value))}
-                className="mt-1 w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="mt-1 w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
               />
             </div>
             <label className="flex items-center gap-2 pb-2 text-sm text-slate-700">
@@ -118,7 +118,7 @@ export default function ImageResizer() {
                 type="checkbox"
                 checked={lockAspect}
                 onChange={(e) => setLockAspect(e.target.checked)}
-                className="accent-indigo-600"
+                className="accent-[#0E7A5F]"
               />
               Lock aspect ratio
             </label>
@@ -127,7 +127,7 @@ export default function ImageResizer() {
             type="button"
             onClick={handleResize}
             disabled={isProcessing}
-            className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14140F]/85 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
             {isProcessing && <Loader2 size={16} className="animate-spin" />}
             Resize
@@ -150,7 +150,7 @@ export default function ImageResizer() {
             <button
               type="button"
               onClick={() => downloadBlob(result.blob, result.filename)}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14140F]/85"
             >
               <Download size={16} />
               Download

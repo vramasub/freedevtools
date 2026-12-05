@@ -108,7 +108,7 @@ export default function PdfMerger() {
         type="button"
         onClick={handleMerge}
         disabled={files.length < 2 || isProcessing}
-        className="mt-4 flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="mt-4 flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14140F]/85 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
         {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
         Merge & Download

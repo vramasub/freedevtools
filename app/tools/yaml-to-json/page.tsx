@@ -14,7 +14,7 @@ export default function YamlToJsonPage() {
       intro="Configuration files are often written in YAML for readability, but scripts, APIs, and many programming languages work more naturally with JSON. This free YAML to JSON converter takes YAML — from a Kubernetes manifest, a CI/CD pipeline file, or any config file — and converts it to equivalent JSON you can feed into a script, log for debugging, or send to an API that doesn't understand YAML. It supports standard YAML mappings, sequences, and scalars, and runs entirely in your browser, so you can convert configuration files without uploading them anywhere."
       steps={[
         "Paste your YAML into the left box, or upload a .yaml/.yml file.",
-        "Click Convert.",
+        "The result updates as you type.",
         "Copy the JSON output or download it as a .json file.",
       ]}
       faq={[

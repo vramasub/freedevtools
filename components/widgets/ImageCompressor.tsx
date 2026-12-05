@@ -87,7 +87,7 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
             setQuality(q);
             if (file) process(file, q);
           }}
-          className="mt-1 w-full accent-indigo-600"
+          className="mt-1 w-full accent-[#0E7A5F]"
         />
         {format === "png" && (
           <p className="mt-1 text-xs text-slate-500">
@@ -125,7 +125,7 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
             <button
               type="button"
               onClick={() => downloadBlob(result.blob, result.filename)}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14140F]/85"
             >
               <Download size={16} />
               Download

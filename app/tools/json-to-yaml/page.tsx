@@ -14,7 +14,7 @@ export default function JsonToYamlPage() {
       intro="YAML has become the standard format for Kubernetes manifests, Docker Compose files, GitHub Actions workflows, and countless other configuration files — but many tools and APIs still output JSON. This free JSON to YAML converter bridges that gap, turning JSON into clean, properly-indented YAML you can drop straight into a config file. It preserves key order and correctly represents arrays as YAML block sequences, so the structure of your data doesn't change — only the syntax does. Everything runs locally in your browser, so configuration files containing internal service names never get uploaded anywhere."
       steps={[
         "Paste your JSON into the left box, or upload a .json file.",
-        "Click Convert.",
+        "The result updates as you type.",
         "Copy the YAML output or download it as a .yaml file.",
       ]}
       faq={[

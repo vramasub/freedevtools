@@ -31,7 +31,7 @@ export default function Image() {
           style={{
             display: "flex",
             marginTop: "36px",
-            fontSize: 108,
+            fontSize: 84,
             fontWeight: 700,
             letterSpacing: "-0.03em",
             color: "#14140F",
@@ -43,7 +43,7 @@ export default function Image() {
           {siteConfig.tagline}
         </div>
         <div style={{ display: "flex", marginTop: "48px", fontSize: 26, color: "#14140F66" }}>
-          Convert anything. Upload nothing.
+          Convert your files. Upload nothing
         </div>
       </div>
     ),

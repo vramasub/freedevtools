@@ -53,6 +53,9 @@ export default function Sidebar() {
                 <span className={`h-2 w-2 shrink-0 rounded-full ${theme.gradient}`} />
                 {categoryLabels[category]}
               </span>
+              <span className="ml-auto font-mono text-xs font-normal text-[#5C5B54]">
+                {getToolsByCategory(category).length}
+              </span>
               <ChevronDown
                 size={16}
                 className={`shrink-0 text-[#14140F]/40 transition-transform ${isOpen ? "rotate-180" : ""}`}
@@ -70,7 +73,7 @@ export default function Sidebar() {
                         onClick={() => setMobileOpen(false)}
                         className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-sm ${
                           isActive
-                            ? `${theme.chipBg} ${theme.chipText} font-medium`
+                            ? "bg-[#14140F]/[0.07] text-[#14140F] font-medium"
                             : "text-[#14140F]/65 hover:bg-[#14140F]/5 hover:text-[#14140F]"
                         }`}
                       >
@@ -88,11 +91,25 @@ export default function Sidebar() {
 
       <div className="mt-3 space-y-0.5 border-t border-[#14140F]/10 pt-3">
         <Link
+          href="/tools"
+          onClick={() => setMobileOpen(false)}
+          className="block rounded-md px-2 py-1.5 text-sm text-[#14140F]/65 hover:bg-[#14140F]/5 hover:text-[#14140F]"
+        >
+          All tools
+        </Link>
+        <Link
           href="/guides"
           onClick={() => setMobileOpen(false)}
           className="block rounded-md px-2 py-1.5 text-sm text-[#14140F]/65 hover:bg-[#14140F]/5 hover:text-[#14140F]"
         >
           Guides
+        </Link>
+        <Link
+          href="/about"
+          onClick={() => setMobileOpen(false)}
+          className="block rounded-md px-2 py-1.5 text-sm text-[#14140F]/65 hover:bg-[#14140F]/5 hover:text-[#14140F]"
+        >
+          About
         </Link>
         <Link
           href="/contact"
@@ -108,13 +125,20 @@ export default function Sidebar() {
         >
           Privacy Policy
         </Link>
+        <Link
+          href="/terms-of-service"
+          onClick={() => setMobileOpen(false)}
+          className="block rounded-md px-2 py-1.5 text-sm text-[#14140F]/65 hover:bg-[#14140F]/5 hover:text-[#14140F]"
+        >
+          Terms of Service
+        </Link>
       </div>
     </nav>
   );
 
   return (
     <>
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-[#14140F]/10 bg-white lg:block">
+      <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-[#14140F]/10 bg-white lg:block">
         {nav}
       </aside>
 
@@ -131,7 +155,7 @@ export default function Sidebar() {
                 className="text-sm font-semibold text-[#14140F]"
                 style={{ fontFamily: "var(--font-space-grotesk)" }}
               >
-                All Tools
+                Menu
               </span>
               <button
                 type="button"

@@ -30,7 +30,7 @@ export default function WhatIsAJwtGuidePage() {
         include — and the signature is a cryptographic stamp over the first two parts. Decode the
         header or payload and you get straightforward JSON back; it&apos;s the same underlying
         idea as our{" "}
-        <Link href="/guides/what-is-base64-encoding" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/guides/what-is-base64-encoding" className="font-medium text-[#0E7A5F] hover:underline">
           Base64 encoding
         </Link>{" "}
         guide, applied to two JSON objects stitched together with a signature.
@@ -74,7 +74,7 @@ export default function WhatIsAJwtGuidePage() {
       </p>
       <p>
         Our{" "}
-        <Link href="/tools/jwt-decoder" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/jwt-decoder" className="font-medium text-[#0E7A5F] hover:underline">
           JWT Decoder
         </Link>{" "}
         splits a token into its header and payload instantly in your browser, so you can inspect

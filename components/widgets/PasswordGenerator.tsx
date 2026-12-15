@@ -146,7 +146,7 @@ export default function PasswordGenerator() {
       <div className="mt-3 flex items-center gap-3">
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#14140F]/10">
           <div
-            className="h-full rounded-full transition-all"
+            className="h-full rounded-full transition-[width,background-color] duration-200"
             style={{ width: `${strength.pct}%`, backgroundColor: strength.color }}
           />
         </div>

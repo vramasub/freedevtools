@@ -44,7 +44,7 @@ export default function PdfMerger() {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <FileDropzone
         accept="application/pdf"
         multiple
@@ -58,12 +58,12 @@ export default function PdfMerger() {
           {files.map((file, index) => (
             <li
               key={`${file.name}-${index}`}
-              className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-lg border border-[#14140F]/10 px-3 py-2"
             >
-              <span className="flex items-center gap-2 truncate text-sm text-slate-700">
-                <FileText size={16} className="shrink-0 text-slate-400" />
+              <span className="flex items-center gap-2 truncate text-sm text-[#14140F]/80">
+                <FileText size={16} className="shrink-0 text-[#14140F]/45" />
                 <span className="truncate">{file.name}</span>
-                <span className="shrink-0 text-xs text-slate-400">{formatBytes(file.size)}</span>
+                <span className="shrink-0 text-xs text-[#14140F]/45">{formatBytes(file.size)}</span>
               </span>
               <span className="flex shrink-0 items-center gap-1">
                 <button
@@ -71,7 +71,7 @@ export default function PdfMerger() {
                   onClick={() => move(index, -1)}
                   disabled={index === 0}
                   aria-label="Move up"
-                  className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30"
+                  className="rounded p-1 text-[#14140F]/45 hover:bg-[#14140F]/5 hover:text-[#14140F]/80 disabled:opacity-30"
                 >
                   <ArrowUp size={14} />
                 </button>
@@ -80,7 +80,7 @@ export default function PdfMerger() {
                   onClick={() => move(index, 1)}
                   disabled={index === files.length - 1}
                   aria-label="Move down"
-                  className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30"
+                  className="rounded p-1 text-[#14140F]/45 hover:bg-[#14140F]/5 hover:text-[#14140F]/80 disabled:opacity-30"
                 >
                   <ArrowDown size={14} />
                 </button>
@@ -88,7 +88,7 @@ export default function PdfMerger() {
                   type="button"
                   onClick={() => removeFile(index)}
                   aria-label="Remove"
-                  className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                  className="rounded p-1 text-[#14140F]/45 hover:bg-red-50 hover:text-red-600"
                 >
                   <X size={14} />
                 </button>
@@ -108,7 +108,7 @@ export default function PdfMerger() {
         type="button"
         onClick={handleMerge}
         disabled={files.length < 2 || isProcessing}
-        className="mt-4 flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="mt-4 flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#14140F]/85 disabled:cursor-not-allowed disabled:bg-[#14140F]/20"
       >
         {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
         Merge & Download

@@ -65,14 +65,14 @@ export default function RegexTester() {
   }, [pattern, flags, testText]);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor="regex-pattern" className="text-sm font-medium text-slate-700">
+        <label htmlFor="regex-pattern" className="text-sm font-medium text-[#14140F]/80">
           Pattern
         </label>
         <button
           type="button"
-          className="text-xs font-medium text-emerald-700 hover:text-emerald-800"
+          className="text-xs font-medium text-[#0B6650] hover:text-[#094F3E]"
           onClick={() => {
             setPattern(SAMPLE_PATTERN);
             setTestText(SAMPLE_TEXT);
@@ -81,40 +81,40 @@ export default function RegexTester() {
           Load sample
         </button>
       </div>
-      <div className="flex items-center rounded-lg border border-slate-300 bg-slate-50 px-3 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
-        <span className="text-slate-400">/</span>
+      <div className="flex items-center rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] px-3 focus-within:border-[#0E7A5F] focus-within:ring-1 focus-within:ring-[#0E7A5F]">
+        <span className="text-[#14140F]/45">/</span>
         <input
           id="regex-pattern"
           type="text"
           value={pattern}
           onChange={(e) => setPattern(e.target.value)}
           placeholder="[a-z]+"
-          className="w-full bg-transparent px-1 py-2 font-mono text-sm text-slate-800 focus:outline-none"
+          className="w-full bg-transparent px-1 py-2 font-mono text-sm text-[#14140F]/90 focus:outline-none"
           spellCheck={false}
         />
-        <span className="text-slate-400">/{flags.join("")}</span>
+        <span className="text-[#14140F]/45">/{flags.join("")}</span>
       </div>
 
       <div className="mt-3 flex flex-wrap gap-4">
         {FLAG_OPTIONS.map(({ flag, label }) => (
-          <label key={flag} className="flex items-center gap-1.5 text-sm text-slate-700">
+          <label key={flag} className="flex items-center gap-1.5 text-sm text-[#14140F]/80">
             <input
               type="checkbox"
               checked={flags.includes(flag)}
               onChange={() => toggleFlag(flag)}
-              className="accent-emerald-600"
+              className="accent-[#0E7A5F]"
             />
             {label}
           </label>
         ))}
       </div>
 
-      <label htmlFor="regex-test-text" className="mt-4 block text-sm font-medium text-slate-700">
+      <label htmlFor="regex-test-text" className="mt-4 block text-sm font-medium text-[#14140F]/80">
         Test string
       </label>
       <textarea
         id="regex-test-text"
-        className="mt-1.5 h-32 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="mt-1.5 h-32 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
         value={testText}
         onChange={(e) => setTestText(e.target.value)}
         placeholder="Paste text to test your pattern against…"
@@ -129,13 +129,13 @@ export default function RegexTester() {
 
       {!error && segments && (
         <div className="mt-4">
-          <p className="text-sm font-medium text-slate-700">
+          <p className="text-sm font-medium text-[#14140F]/80">
             {matches.length} match{matches.length === 1 ? "" : "es"}
           </p>
-          <div className="mt-1.5 whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-sm text-slate-800">
+          <div className="mt-1.5 whitespace-pre-wrap break-words rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90">
             {segments.map((part, i) =>
               part.isMatch ? (
-                <mark key={i} className="rounded bg-emerald-200 px-0.5 text-slate-900">
+                <mark key={i} className="rounded bg-[#0E7A5F]/25 px-0.5 text-[#14140F]">
                   {part.text}
                 </mark>
               ) : (
@@ -145,15 +145,15 @@ export default function RegexTester() {
           </div>
 
           {matches.length > 0 && matches.some((m) => m.groups.length > 0) && (
-            <ul className="mt-3 space-y-1 text-sm text-slate-600">
+            <ul className="mt-3 space-y-1 text-sm text-[#14140F]/70">
               {matches.map((m, i) => (
                 <li key={i}>
-                  <span className="font-mono text-slate-800">&quot;{m.match}&quot;</span>
+                  <span className="font-mono text-[#14140F]/90">&quot;{m.match}&quot;</span>
                   {m.groups.length > 0 && (
                     <>
                       {" "}
                       &rarr; groups: {m.groups.map((g, gi) => (
-                        <code key={gi} className="mx-0.5 rounded bg-slate-100 px-1 font-mono text-xs">
+                        <code key={gi} className="mx-0.5 rounded bg-[#14140F]/5 px-1 font-mono text-xs">
                           {g || "(empty)"}
                         </code>
                       ))}

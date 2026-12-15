@@ -100,15 +100,15 @@ export default function PngVsJpgVsWebpGuidePage() {
       </p>
       <p>
         Whichever direction you&apos;re converting, our{" "}
-        <Link href="/tools/compress-png" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/compress-png" className="font-medium text-[#0E7A5F] hover:underline">
           Compress PNG
         </Link>
         ,{" "}
-        <Link href="/tools/compress-jpg" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/compress-jpg" className="font-medium text-[#0E7A5F] hover:underline">
           Compress JPG
         </Link>
         , and{" "}
-        <Link href="/tools/image-converter" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/image-converter" className="font-medium text-[#0E7A5F] hover:underline">
           Image Converter
         </Link>{" "}
         tools handle the conversion instantly in your browser — the file never leaves your device

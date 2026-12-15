@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { guides } from "@/lib/guides-registry";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -17,7 +16,7 @@ export default function GuidesIndexPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6" style={bodyFont}>
-      <h1 className="text-3xl font-semibold tracking-tight text-[#14140F]" style={displayFont}>
+      <h1 className="text-3xl font-medium tracking-tight text-[#14140F]" style={displayFont}>
         Guides
       </h1>
       <p className="mt-2 text-[#14140F]/70">
@@ -25,20 +24,17 @@ export default function GuidesIndexPage() {
         copy, just what you actually need to know to make the right call.
       </p>
 
-      <ul className="mt-8 space-y-4">
+      <ul className="mt-10 border-t border-[#14140F]/10">
         {guides.map((guide) => (
-          <li key={guide.slug}>
+          <li key={guide.slug} className="border-b border-[#14140F]/10">
             <Link
               href={`/guides/${guide.slug}`}
-              className="block rounded-lg border border-[#14140F]/15 p-5 transition-colors hover:border-[#14140F]/30 hover:bg-[#14140F]/[0.02]"
+              className="group -mx-3 block rounded-lg px-3 py-5 transition-colors hover:bg-white"
             >
-              <h2 className="font-semibold text-[#14140F]" style={displayFont}>
+              <h2 className="text-lg font-medium text-[#14140F] transition-colors group-hover:text-[#0E7A5F]" style={displayFont}>
                 {guide.title}
               </h2>
-              <p className="mt-1.5 text-sm leading-6 text-[#14140F]/70">{guide.description}</p>
-              <span className="mt-3 flex items-center gap-1 text-sm font-medium text-[#4438CA]">
-                Read guide <ArrowRight size={14} />
-              </span>
+              <p className="mt-1 text-sm leading-6 text-[#14140F]/65">{guide.description}</p>
             </Link>
           </li>
         ))}

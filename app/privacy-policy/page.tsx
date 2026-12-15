@@ -16,7 +16,7 @@ const bodyFont = { fontFamily: "var(--font-ibm-plex-sans)" };
 export default function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6" style={bodyFont}>
-      <h1 className="text-3xl font-semibold tracking-tight text-[#14140F]" style={displayFont}>
+      <h1 className="text-3xl font-medium tracking-tight text-[#14140F]" style={displayFont}>
         Privacy Policy
       </h1>
       <p className="mt-2 text-sm text-[#14140F]/50">Effective date: {EFFECTIVE_DATE}</p>
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
             manage your ad personalization settings at{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites"
-              className="font-medium text-[#4438CA] hover:underline"
+              className="font-medium text-[#0E7A5F] hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -104,7 +104,7 @@ export default function PrivacyPolicyPage() {
             data), contact us at{" "}
             <a
               href={`mailto:${siteConfig.contactEmail}`}
-              className="font-medium text-[#4438CA] hover:underline"
+              className="font-medium text-[#0E7A5F] hover:underline"
             >
               {siteConfig.contactEmail}
             </a>

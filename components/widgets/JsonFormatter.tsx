@@ -40,22 +40,22 @@ export default function JsonFormatter() {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="converter-input" className="text-sm font-medium text-slate-700">
+            <label htmlFor="converter-input" className="text-sm font-medium text-[#14140F]/80">
               JSON input
             </label>
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                className="text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650]"
                 onClick={() => setInput(SAMPLE)}
               >
                 Load sample
               </button>
-              <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700">
+              <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650]">
                 <Upload size={12} />
                 Upload file
                 <input
@@ -69,7 +69,7 @@ export default function JsonFormatter() {
           </div>
           <textarea
             id="converter-input"
-            className="h-64 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="h-64 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
             placeholder='{"name": "web-app"}'
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -79,7 +79,7 @@ export default function JsonFormatter() {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="converter-output" className="text-sm font-medium text-slate-700">
+            <label htmlFor="converter-output" className="text-sm font-medium text-[#14140F]/80">
               Formatted output
             </label>
             <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export default function JsonFormatter() {
                 type="button"
                 disabled={!output}
                 onClick={handleCopy}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? "Copied" : "Copy"}
@@ -96,7 +96,7 @@ export default function JsonFormatter() {
                 type="button"
                 disabled={!output}
                 onClick={() => downloadText(output, "formatted.json", "application/json")}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
               >
                 <Download size={12} />
                 Download
@@ -106,7 +106,7 @@ export default function JsonFormatter() {
           <textarea
             id="converter-output"
             readOnly
-            className="h-64 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:outline-none"
+            className="h-64 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90 focus:outline-none"
             value={output}
             placeholder="Output will appear here"
             spellCheck={false}
@@ -125,7 +125,7 @@ export default function JsonFormatter() {
           type="button"
           onClick={() => run((text) => formatJson(text))}
           disabled={!input.trim()}
-          className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#14140F]/85 disabled:cursor-not-allowed disabled:bg-[#14140F]/20"
         >
           <Sparkles size={16} />
           Format
@@ -134,7 +134,7 @@ export default function JsonFormatter() {
           type="button"
           onClick={() => run((text) => minifyJson(text))}
           disabled={!input.trim()}
-          className="flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
+          className="flex items-center gap-2 rounded-lg border border-[#14140F]/15 px-5 py-2.5 text-sm font-medium text-[#14140F]/80 hover:bg-[#14140F]/[0.03] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
         >
           <Minimize2 size={16} />
           Minify

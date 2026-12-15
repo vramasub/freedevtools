@@ -73,7 +73,7 @@ export default function ImageResizer() {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <FileDropzone
         accept="image/png,image/jpeg,image/webp"
         onFiles={handleFiles}
@@ -83,12 +83,12 @@ export default function ImageResizer() {
 
       {original && (
         <div className="mt-4 space-y-3">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#14140F]/55">
             Original size: {original.width} &times; {original.height}px
           </p>
           <div className="flex flex-wrap items-end gap-4">
             <div>
-              <label htmlFor="width" className="block text-sm font-medium text-slate-700">
+              <label htmlFor="width" className="block text-sm font-medium text-[#14140F]/80">
                 Width (px)
               </label>
               <input
@@ -97,11 +97,11 @@ export default function ImageResizer() {
                 min={1}
                 value={width}
                 onChange={(e) => handleWidthChange(Number(e.target.value))}
-                className="mt-1 w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="mt-1 w-28 rounded-lg border border-[#14140F]/15 px-3 py-1.5 text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
               />
             </div>
             <div>
-              <label htmlFor="height" className="block text-sm font-medium text-slate-700">
+              <label htmlFor="height" className="block text-sm font-medium text-[#14140F]/80">
                 Height (px)
               </label>
               <input
@@ -110,15 +110,15 @@ export default function ImageResizer() {
                 min={1}
                 value={height}
                 onChange={(e) => handleHeightChange(Number(e.target.value))}
-                className="mt-1 w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="mt-1 w-28 rounded-lg border border-[#14140F]/15 px-3 py-1.5 text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
               />
             </div>
-            <label className="flex items-center gap-2 pb-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 pb-2 text-sm text-[#14140F]/80">
               <input
                 type="checkbox"
                 checked={lockAspect}
                 onChange={(e) => setLockAspect(e.target.checked)}
-                className="accent-indigo-600"
+                className="accent-[#0E7A5F]"
               />
               Lock aspect ratio
             </label>
@@ -127,7 +127,7 @@ export default function ImageResizer() {
             type="button"
             onClick={handleResize}
             disabled={isProcessing}
-            className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#14140F]/85 disabled:cursor-not-allowed disabled:bg-[#14140F]/20"
           >
             {isProcessing && <Loader2 size={16} className="animate-spin" />}
             Resize
@@ -142,15 +142,15 @@ export default function ImageResizer() {
       )}
 
       {result && (
-        <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <div className="mt-5 rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-[#14140F]/80">
               {result.width} &times; {result.height}px &middot; {formatBytes(result.size)}
             </p>
             <button
               type="button"
               onClick={() => downloadBlob(result.blob, result.filename)}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#14140F]/85"
             >
               <Download size={16} />
               Download

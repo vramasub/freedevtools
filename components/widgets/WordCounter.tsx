@@ -38,7 +38,7 @@ export default function WordCounter() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {cards.map((card) => (
           <div key={card.label} className="rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] px-4 py-3">
-            <div className="text-2xl font-semibold text-[#14140F]">{card.value}</div>
+            <div className="text-2xl font-medium text-[#14140F]">{card.value}</div>
             <div className="mt-0.5 text-xs text-[#14140F]/55">{card.label}</div>
           </div>
         ))}
@@ -52,7 +52,7 @@ export default function WordCounter() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Start typing or paste your text here…"
-        className="mt-1 h-64 w-full resize-y rounded-lg border border-[#14140F]/15 p-3 text-sm text-[#14140F] focus:border-[#BE185D] focus:outline-none focus:ring-1 focus:ring-[#BE185D]"
+        className="mt-1 h-64 w-full resize-y rounded-lg border border-[#14140F]/15 p-3 text-sm text-[#14140F] focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
       />
       <div className="mt-2 flex justify-end">
         <button

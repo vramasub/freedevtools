@@ -68,7 +68,7 @@ export default function WhatIsUnixTimestampGuidePage() {
       </p>
       <p>
         Our{" "}
-        <Link href="/tools/unix-timestamp-converter" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/unix-timestamp-converter" className="font-medium text-[#0E7A5F] hover:underline">
           Unix Timestamp Converter
         </Link>{" "}
         converts between epoch time and a readable date, in local time or UTC, instantly in your

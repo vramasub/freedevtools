@@ -84,12 +84,12 @@ export default function PdfVsDocxGuidePage() {
       </p>
       <p>
         Need to move between the two? Our{" "}
-        <Link href="/tools/word-to-pdf" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/word-to-pdf" className="font-medium text-[#0E7A5F] hover:underline">
           Word to PDF
         </Link>{" "}
         converter produces a real, selectable-text PDF from a DOCX — not a flattened screenshot —
         and{" "}
-        <Link href="/tools/pdf-to-word" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/pdf-to-word" className="font-medium text-[#0E7A5F] hover:underline">
           PDF to Word
         </Link>{" "}
         reconstructs an editable document from a PDF, both entirely in your browser.

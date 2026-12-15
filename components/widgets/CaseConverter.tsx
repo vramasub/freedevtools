@@ -64,7 +64,7 @@ export default function CaseConverter() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Type or paste text to convert…"
-        className="mt-1 h-28 w-full resize-y rounded-lg border border-[#14140F]/15 p-3 text-sm text-[#14140F] focus:border-[#BE185D] focus:outline-none focus:ring-1 focus:ring-[#BE185D]"
+        className="mt-1 h-28 w-full resize-y rounded-lg border border-[#14140F]/15 p-3 text-sm text-[#14140F] focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
       />
 
       <div className="mt-5 space-y-2">
@@ -81,7 +81,7 @@ export default function CaseConverter() {
               type="button"
               onClick={() => copy(c.label, c.value)}
               aria-label={`Copy ${c.label}`}
-              className="shrink-0 text-[#14140F]/40 hover:text-[#BE185D] disabled:opacity-40"
+              className="shrink-0 text-[#14140F]/40 hover:text-[#0E7A5F] disabled:opacity-40"
               disabled={!c.value}
             >
               {copied === c.label ? <Check size={15} /> : <Copy size={15} />}

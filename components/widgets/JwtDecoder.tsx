@@ -27,14 +27,14 @@ export default function JwtDecoder() {
   const payload = result?.data?.payload as Record<string, unknown> | undefined;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor="jwt-input" className="text-sm font-medium text-slate-700">
+        <label htmlFor="jwt-input" className="text-sm font-medium text-[#14140F]/80">
           JWT
         </label>
         <button
           type="button"
-          className="text-xs font-medium text-emerald-700 hover:text-emerald-800"
+          className="text-xs font-medium text-[#0B6650] hover:text-[#094F3E]"
           onClick={() => setToken(SAMPLE)}
         >
           Load sample
@@ -42,7 +42,7 @@ export default function JwtDecoder() {
       </div>
       <textarea
         id="jwt-input"
-        className="h-28 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="h-28 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-xs text-[#14140F]/90 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
         placeholder="eyJhbGciOiJIUzI1NiIs..."
         value={token}
         onChange={(e) => setToken(e.target.value)}
@@ -58,16 +58,16 @@ export default function JwtDecoder() {
       {result?.data && (
         <div className="mt-4 space-y-4">
           {payload && (formatClaimDate(payload.exp) || formatClaimDate(payload.iat)) && (
-            <div className="flex flex-wrap gap-4 text-sm text-slate-600">
+            <div className="flex flex-wrap gap-4 text-sm text-[#14140F]/70">
               {formatClaimDate(payload.iat) && (
                 <span className="flex items-center gap-1.5">
-                  <Clock size={14} className="text-emerald-600" />
+                  <Clock size={14} className="text-[#0E7A5F]" />
                   Issued: {formatClaimDate(payload.iat)}
                 </span>
               )}
               {formatClaimDate(payload.exp) && (
                 <span className="flex items-center gap-1.5">
-                  <Clock size={14} className="text-emerald-600" />
+                  <Clock size={14} className="text-[#0E7A5F]" />
                   Expires: {formatClaimDate(payload.exp)}
                 </span>
               )}
@@ -75,20 +75,20 @@ export default function JwtDecoder() {
           )}
 
           <div>
-            <p className="text-sm font-medium text-slate-700">Header</p>
-            <pre className="mt-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-sm text-slate-800">
+            <p className="text-sm font-medium text-[#14140F]/80">Header</p>
+            <pre className="mt-1 overflow-x-auto rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90">
               {JSON.stringify(result.data.header, null, 2)}
             </pre>
           </div>
 
           <div>
-            <p className="text-sm font-medium text-slate-700">Payload</p>
-            <pre className="mt-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-sm text-slate-800">
+            <p className="text-sm font-medium text-[#14140F]/80">Payload</p>
+            <pre className="mt-1 overflow-x-auto rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90">
               {JSON.stringify(result.data.payload, null, 2)}
             </pre>
           </div>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#14140F]/55">
             Signature is shown for reference only — verifying it requires the secret or public key,
             which this tool never asks for.
           </p>

@@ -66,11 +66,11 @@ export default function YamlVsJsonGuidePage() {
       </p>
       <p>
         Our{" "}
-        <Link href="/tools/yaml-to-json" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/yaml-to-json" className="font-medium text-[#0E7A5F] hover:underline">
           YAML to JSON
         </Link>{" "}
         and{" "}
-        <Link href="/tools/json-to-yaml" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/json-to-yaml" className="font-medium text-[#0E7A5F] hover:underline">
           JSON to YAML
         </Link>{" "}
         converters handle both directions instantly in your browser.

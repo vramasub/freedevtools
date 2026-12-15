@@ -24,20 +24,20 @@ export default function GuideTemplate({ guide, children }: GuideTemplateProps) {
   });
 
   return (
-    <div className="bg-[#FAF9F5]">
+    <div>
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildArticleSchema(guide)) }}
         />
         <p
-          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#4438CA]"
+          className="flex items-center gap-1.5 text-xs text-[#14140F]/55"
           style={{ fontFamily: "var(--font-jetbrains-mono)" }}
         >
-          <BookOpen size={14} />
+          <BookOpen size={14} strokeWidth={1.5} />
           Guide
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#14140F]" style={displayFont}>
+        <h1 className="mt-3 text-3xl font-medium tracking-tight text-[#14140F]" style={displayFont}>
           {guide.title}
         </h1>
         <p className="mt-2 text-sm text-[#14140F]/50" style={bodyFont}>
@@ -56,7 +56,7 @@ export default function GuideTemplate({ guide, children }: GuideTemplateProps) {
                 <li key={tool.slug}>
                   <Link
                     href={`/tools/${tool.slug}`}
-                    className="flex items-center justify-between rounded-md border border-[#14140F]/10 px-3 py-2 text-sm font-medium text-[#14140F]/80 hover:border-[#4438CA]/40 hover:text-[#4438CA]"
+                    className="flex items-center justify-between rounded-md border border-[#14140F]/10 px-3 py-2 text-sm font-medium text-[#14140F]/80 hover:border-[#0E7A5F]/40 hover:text-[#0E7A5F]"
                   >
                     {tool.shortTitle}
                     <ArrowRight size={14} />

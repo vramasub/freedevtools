@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white font-sans text-slate-900">
+      <body className="min-h-full flex flex-col bg-[#FAF9F5] font-sans text-[#14140F]">
         <SidebarProvider>
           <Header />
           <div className="flex flex-1">

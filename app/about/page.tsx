@@ -15,7 +15,7 @@ const bodyFont = { fontFamily: "var(--font-ibm-plex-sans)" };
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6" style={bodyFont}>
-      <h1 className="text-3xl font-semibold tracking-tight text-[#14140F]" style={displayFont}>
+      <h1 className="text-3xl font-medium tracking-tight text-[#14140F]" style={displayFont}>
         About {siteConfig.name}
       </h1>
 
@@ -52,14 +52,14 @@ export default function AboutPage() {
           The site is free to use and supported by advertising. I don&apos;t sell or share any
           data about the files you process, because I never receive that data in the first
           place — see the{" "}
-          <Link href="/privacy-policy" className="font-medium text-[#4438CA] hover:underline">
+          <Link href="/privacy-policy" className="font-medium text-[#0E7A5F] hover:underline">
             Privacy Policy
           </Link>{" "}
           for details.
         </p>
         <p>
           Have a tool you&apos;d like to see added, or found something broken? Reach out on the{" "}
-          <Link href="/contact" className="font-medium text-[#4438CA] hover:underline">
+          <Link href="/contact" className="font-medium text-[#0E7A5F] hover:underline">
             Contact
           </Link>{" "}
           page — I read every message myself.

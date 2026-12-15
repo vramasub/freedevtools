@@ -16,7 +16,7 @@ export default function Base64Converter() {
             type="button"
             onClick={() => setMode(m)}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium ${
-              mode === m ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              mode === m ? "bg-[#0E7A5F] text-white" : "bg-[#14140F]/5 text-[#14140F]/70 hover:bg-[#14140F]/10"
             }`}
           >
             {m === "encode" ? "Encode" : "Decode"}

@@ -1,49 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { Wrench, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { fonts } from "@/lib/theme";
 import { useSidebar } from "./SidebarContext";
+import LogoMark from "./LogoMark";
+import ToolSearch from "./ToolSearch";
+
+const links = [
+  { href: "/tools", label: "All tools" },
+  { href: "/guides", label: "Guides" },
+  { href: "/about", label: "About" },
+];
 
 export default function Header() {
   const { setMobileOpen } = useSidebar();
 
   return (
-    <header className="border-b border-[#14140F]/10 bg-white/90 backdrop-blur sticky top-0 z-40">
-      <div
-        className="flex items-center justify-between px-4 py-3 sm:px-6"
-        style={{ fontFamily: "var(--font-ibm-plex-sans)" }}
-      >
+    <header className="sticky top-0 z-40 border-b border-[#14140F]/10 bg-[#FAF9F5]/90 backdrop-blur">
+      <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-6" style={fonts.body}>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-md p-2 text-[#14140F]/70 hover:bg-[#14140F]/5 lg:hidden"
+            className="-ml-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#14140F]/70 transition-colors hover:bg-[#14140F]/5 lg:hidden"
             aria-label="Open tools menu"
             onClick={() => setMobileOpen(true)}
           >
-            <Menu size={22} />
+            <Menu size={18} strokeWidth={1.75} />
           </button>
           <Link href="/" className="flex items-center gap-2 text-[#14140F]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#14140F] text-white">
-              <Wrench size={18} />
-            </span>
-            <span className="font-semibold tracking-tight" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+            <LogoMark size={18} />
+            <span className="text-[17px] font-medium tracking-tight" style={fonts.display}>
               {siteConfig.name}
             </span>
           </Link>
         </div>
 
-        <nav className="flex items-center gap-6">
-          <Link href="/tools" className="text-sm font-medium text-[#14140F]/70 hover:text-[#14140F]">
-            All Tools
-          </Link>
-          <Link href="/guides" className="text-sm font-medium text-[#14140F]/70 hover:text-[#14140F]">
-            Guides
-          </Link>
-          <Link href="/about" className="text-sm font-medium text-[#14140F]/70 hover:text-[#14140F]">
-            About
-          </Link>
-        </nav>
+        <div className="flex items-center gap-6">
+          <nav className="hidden items-center gap-6 md:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="text-sm text-[#14140F]/65 transition-colors hover:text-[#14140F]"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <ToolSearch />
+        </div>
       </div>
     </header>
   );

@@ -85,7 +85,7 @@ export default function UuidVersionsGuidePage() {
       </ul>
       <p>
         Our{" "}
-        <Link href="/tools/uuid-generator" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/uuid-generator" className="font-medium text-[#0E7A5F] hover:underline">
           UUID Generator
         </Link>{" "}
         creates random v4 UUIDs instantly in your browser, one at a time or in a batch.

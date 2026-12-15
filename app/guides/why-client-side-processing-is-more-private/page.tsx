@@ -76,15 +76,15 @@ export default function ClientSidePrivacyGuidePage() {
         it&apos;s actually processed client-side rather than trusting a &quot;we don&apos;t store
         your files&quot; claim at face value — the Network-tab check takes ten seconds and tells
         you the real answer. Our{" "}
-        <Link href="/tools/csv-to-json" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/csv-to-json" className="font-medium text-[#0E7A5F] hover:underline">
           CSV to JSON
         </Link>
         ,{" "}
-        <Link href="/tools/compress-png" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/compress-png" className="font-medium text-[#0E7A5F] hover:underline">
           Compress PNG
         </Link>
         , and{" "}
-        <Link href="/tools/hash-generator" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/hash-generator" className="font-medium text-[#0E7A5F] hover:underline">
           Hash Generator
         </Link>{" "}
         tools — like everything else on this site — are built exactly that way, and you don&apos;t

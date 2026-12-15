@@ -322,28 +322,28 @@ export default function TimeZoneConverter() {
                       <span className="relative inline-block h-4 w-4 shrink-0" aria-hidden="true">
                         <Sun
                           size={16}
-                          className={`absolute inset-0 text-[#B5751A] transition-all duration-500 ${
+                          className={`absolute inset-0 text-[#B5751A] transition-[opacity,transform] duration-500 ${
                             isDay ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"
                           }`}
                         />
                         <Moon
                           size={16}
-                          className={`absolute inset-0 text-[#4438CA] transition-all duration-500 ${
+                          className={`absolute inset-0 text-[#14140F]/55 transition-[opacity,transform] duration-500 ${
                             isDay ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
                           }`}
                         />
                       </span>
-                      <span className="text-sm font-semibold leading-tight text-[#14140F]" style={displayStyle}>
+                      <span className="text-sm font-medium leading-tight text-[#14140F]" style={displayStyle}>
                         {zoneLabel(tz)}
                       </span>
                       {isHome && (
-                        <span className="rounded bg-[#0E7A5F]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#0E7A5F]">
+                        <span className="rounded bg-[#0E7A5F]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#0E7A5F]">
                           Home
                         </span>
                       )}
                     </div>
                     <div className="mt-1 flex items-baseline gap-2">
-                      <span className="text-2xl font-semibold tracking-tight text-[#14140F]" style={monoStyle}>
+                      <span className="text-2xl font-medium tracking-tight text-[#14140F]" style={monoStyle}>
                         {formatClock(tz, instant, hour12)}
                       </span>
                       {dayShift !== 0 && (

@@ -39,8 +39,8 @@ export default function FileDropzone({
       className={clsx(
         "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
         isDragging
-          ? "border-indigo-500 bg-indigo-50"
-          : "border-slate-300 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/50"
+          ? "border-[#0E7A5F] bg-[#0E7A5F]/10"
+          : "border-[#14140F]/15 bg-[#FAF9F5] hover:border-[#0E7A5F]/50 hover:bg-[#0E7A5F]/5"
       )}
       onClick={() => inputRef.current?.click()}
       onKeyDown={(e) => {
@@ -60,10 +60,10 @@ export default function FileDropzone({
         handleFiles(e.dataTransfer.files);
       }}
     >
-      <UploadCloud className="text-indigo-500" size={32} />
-      <p className="text-sm font-medium text-slate-700">{label}</p>
+      <UploadCloud className="text-[#0E7A5F]" size={32} />
+      <p className="text-sm font-medium text-[#14140F]/80">{label}</p>
       {hint && (
-        <p id={`${inputId}-hint`} className="text-xs text-slate-500">
+        <p id={`${inputId}-hint`} className="text-xs text-[#14140F]/55">
           {hint}
         </p>
       )}

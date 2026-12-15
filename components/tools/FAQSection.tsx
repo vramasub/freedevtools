@@ -21,7 +21,7 @@ export default function FAQSection({ items }: { items: FAQItem[] }) {
     <section aria-labelledby="faq-heading" className="mt-12">
       <h2
         id="faq-heading"
-        className="text-xl font-semibold text-[#14140F]"
+        className="text-xl font-medium text-[#14140F]"
         style={{ fontFamily: "var(--font-space-grotesk)" }}
       >
         Frequently asked questions
@@ -30,7 +30,7 @@ export default function FAQSection({ items }: { items: FAQItem[] }) {
         {items.map((item) => (
           <div key={item.question}>
             <dt className="font-medium text-[#14140F]">{item.question}</dt>
-            <dd className="mt-1 text-sm leading-6 text-[#14140F]/70">{item.answer}</dd>
+            <dd className="mt-1 text-sm leading-6 text-[#14140F]/75">{item.answer}</dd>
           </div>
         ))}
       </dl>

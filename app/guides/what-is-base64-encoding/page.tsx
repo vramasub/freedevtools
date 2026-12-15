@@ -88,7 +88,7 @@ export default function WhatIsBase64EncodingGuidePage() {
       </p>
       <p>
         Our{" "}
-        <Link href="/tools/base64-encode-decode" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/base64-encode-decode" className="font-medium text-[#0E7A5F] hover:underline">
           Base64 Encode/Decode
         </Link>{" "}
         tool handles both directions instantly in your browser — useful for reading what&apos;s

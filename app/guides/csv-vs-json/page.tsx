@@ -118,11 +118,11 @@ export default function CsvVsJsonGuidePage() {
         When you do need to move between the two — pulling a flat CSV export into a JSON-based
         pipeline, or turning an API&apos;s JSON response into something you can open in Excel —
         our{" "}
-        <Link href="/tools/csv-to-json" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/csv-to-json" className="font-medium text-[#0E7A5F] hover:underline">
           CSV to JSON
         </Link>{" "}
         and{" "}
-        <Link href="/tools/json-to-csv" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/json-to-csv" className="font-medium text-[#0E7A5F] hover:underline">
           JSON to CSV
         </Link>{" "}
         converters handle the mechanical part instantly, entirely in your browser — but the

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #faf9f5;
+  --foreground: #14140f;
 }
 
 @theme inline {
@@ -10,4 +10,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-ibm-plex-sans);
   --font-mono: var(--font-jetbrains-mono);
+}
+
+:focus-visible {
+  outline: 2px solid #0e7a5f;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(14 122 95 / 0.18);
 }

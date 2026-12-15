@@ -77,14 +77,14 @@ export default function UrlEncoderDecoder() {
         <button
           type="button"
           onClick={encode}
-          className="rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-[#FAF9F5] hover:bg-[#14140F]/85"
+          className="rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-[#FAF9F5] hover:bg-[#14140F]/85"
         >
           Encode
         </button>
         <button
           type="button"
           onClick={decode}
-          className="rounded-lg border border-[#14140F]/20 px-5 py-2.5 text-sm font-semibold text-[#14140F] hover:bg-[#14140F]/5"
+          className="rounded-lg border border-[#14140F]/20 px-5 py-2.5 text-sm font-medium text-[#14140F] hover:bg-[#14140F]/5"
         >
           Decode
         </button>

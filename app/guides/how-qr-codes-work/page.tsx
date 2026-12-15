@@ -69,7 +69,7 @@ export default function HowQrCodesWorkGuidePage() {
       </p>
       <p>
         Our{" "}
-        <Link href="/tools/qr-code-generator" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/qr-code-generator" className="font-medium text-[#0E7A5F] hover:underline">
           QR Code Generator
         </Link>{" "}
         lets you set the error correction level and colors yourself, and generates the code

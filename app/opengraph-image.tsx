@@ -4,9 +4,6 @@ import { siteConfig } from "@/lib/site-config";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// The site's real category accent palette (lib/theme.ts), reused here as a small motif —
-// Satori (next/og) can't consume Tailwind classes, so these are the raw hex values.
-const accents = ["#4438CA", "#BE185D", "#E1502E", "#B5751A", "#0E7A5F"];
 
 export default function Image() {
   return new ImageResponse(
@@ -22,17 +19,16 @@ export default function Image() {
           backgroundColor: "#FAF9F5",
         }}
       >
-        <div style={{ display: "flex", gap: "10px" }}>
-          {accents.map((color) => (
-            <div key={color} style={{ width: 14, height: 14, borderRadius: 999, backgroundColor: color }} />
-          ))}
-        </div>
+        {/* Same mark as components/layout/LogoMark.tsx and app/icon.svg */}
+        <svg width="72" height="72" viewBox="0 0 20 20">
+          <path d="M2 2h8a8 8 0 0 1 8 8v8H2z" fill="#14140F" />
+        </svg>
         <div
           style={{
             display: "flex",
             marginTop: "36px",
             fontSize: 108,
-            fontWeight: 700,
+            fontWeight: 500,
             letterSpacing: "-0.03em",
             color: "#14140F",
           }}

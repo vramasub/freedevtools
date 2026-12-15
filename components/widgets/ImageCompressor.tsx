@@ -62,7 +62,7 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
     : 0;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <FileDropzone
         accept={accept}
         onFiles={handleFiles}
@@ -71,7 +71,7 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
       />
 
       <div className="mt-4">
-        <label htmlFor="quality" className="flex items-center justify-between text-sm font-medium text-slate-700">
+        <label htmlFor="quality" className="flex items-center justify-between text-sm font-medium text-[#14140F]/80">
           <span>Quality</span>
           <span>{Math.round(quality * 100)}%</span>
         </label>
@@ -87,10 +87,10 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
             setQuality(q);
             if (file) process(file, q);
           }}
-          className="mt-1 w-full accent-indigo-600"
+          className="mt-1 w-full accent-[#0E7A5F]"
         />
         {format === "png" && (
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#14140F]/55">
             Lower quality reduces the number of colors used, which can significantly shrink file
             size for illustrations, icons, and screenshots.
           </p>
@@ -98,7 +98,7 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
       </div>
 
       {isProcessing && (
-        <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
+        <p className="mt-4 flex items-center gap-2 text-sm text-[#14140F]/55">
           <Loader2 size={14} className="animate-spin" />
           Processing…
         </p>
@@ -111,21 +111,21 @@ export default function ImageCompressor({ format }: { format: "png" | "jpeg" }) 
       )}
 
       {result && !isProcessing && (
-        <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <div className="mt-5 rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm text-slate-700">
+            <div className="text-sm text-[#14140F]/80">
               <p>
                 {formatBytes(result.originalSize)} &rarr;{" "}
-                <span className="font-semibold text-slate-900">{formatBytes(result.newSize)}</span>
+                <span className="font-medium text-[#14140F]">{formatBytes(result.newSize)}</span>
               </p>
-              <p className={savings > 0 ? "text-emerald-700" : "text-slate-500"}>
+              <p className={savings > 0 ? "text-[#0B6650]" : "text-[#14140F]/55"}>
                 {savings > 0 ? `${savings}% smaller` : "No further reduction possible"}
               </p>
             </div>
             <button
               type="button"
               onClick={() => downloadBlob(result.blob, result.filename)}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#14140F]/85"
             >
               <Download size={16} />
               Download

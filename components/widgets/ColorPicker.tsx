@@ -42,7 +42,7 @@ function rgbToHsl({ r, g, b }: Rgb): { h: number; s: number; l: number } {
 }
 
 export default function ColorPicker() {
-  const [hex, setHex] = useState("#4438CA");
+  const [hex, setHex] = useState("#0E7A5F");
   const [copied, setCopied] = useState<string | null>(null);
 
   const rgb = parseHex(hex);
@@ -89,14 +89,14 @@ export default function ColorPicker() {
                 type="text"
                 value={hex}
                 onChange={(e) => setHex(e.target.value)}
-                placeholder="#4438CA"
+                placeholder="#0E7A5F"
                 className="mt-1 w-full rounded-lg border border-[#14140F]/15 px-3 py-1.5 font-mono text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
               />
             </div>
           </div>
           {!valid && (
             <p className="mt-2 text-sm text-[#DC2626]">
-              Enter a valid hex color, e.g. #4438CA or #abc.
+              Enter a valid hex color, e.g. #0E7A5F or #abc.
             </p>
           )}
         </div>

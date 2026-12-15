@@ -58,25 +58,25 @@ export default function TextConverterWidget({
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="converter-input" className="text-sm font-medium text-slate-700">
+            <label htmlFor="converter-input" className="text-sm font-medium text-[#14140F]/80">
               {inputLabel}
             </label>
             <div className="flex items-center gap-3">
               {sample && (
                 <button
                   type="button"
-                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                  className="text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650]"
                   onClick={() => setInput(sample)}
                 >
                   Load sample
                 </button>
               )}
               {uploadAccept && (
-                <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700">
+                <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650]">
                   <Upload size={12} />
                   Upload file
                   <input
@@ -91,7 +91,7 @@ export default function TextConverterWidget({
           </div>
           <textarea
             id="converter-input"
-            className="h-64 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="h-64 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
             placeholder={inputPlaceholder}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -101,7 +101,7 @@ export default function TextConverterWidget({
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="converter-output" className="text-sm font-medium text-slate-700">
+            <label htmlFor="converter-output" className="text-sm font-medium text-[#14140F]/80">
               {outputLabel}
             </label>
             <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export default function TextConverterWidget({
                 type="button"
                 disabled={!output}
                 onClick={handleCopy}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? "Copied" : "Copy"}
@@ -118,7 +118,7 @@ export default function TextConverterWidget({
                 type="button"
                 disabled={!output}
                 onClick={() => downloadText(output, outputFilename, outputMime)}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
               >
                 <Download size={12} />
                 Download
@@ -128,7 +128,7 @@ export default function TextConverterWidget({
           <textarea
             id="converter-output"
             readOnly
-            className="h-64 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:outline-none"
+            className="h-64 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-sm text-[#14140F]/90 focus:outline-none"
             value={output}
             placeholder="Output will appear here"
             spellCheck={false}
@@ -146,7 +146,7 @@ export default function TextConverterWidget({
         type="button"
         onClick={handleConvert}
         disabled={!input.trim()}
-        className="mt-4 flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="mt-4 flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#14140F]/85 disabled:cursor-not-allowed disabled:bg-[#14140F]/20"
       >
         <Wand2 size={16} />
         Convert

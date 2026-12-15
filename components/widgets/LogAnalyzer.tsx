@@ -77,9 +77,9 @@ const LEVEL_CHIP_CLASSES: Record<LogLevel, string> = {
   ERROR: "bg-red-50 text-red-700 border-red-200",
   WARN: "bg-amber-50 text-amber-700 border-amber-200",
   INFO: "bg-sky-50 text-sky-700 border-sky-200",
-  DEBUG: "bg-slate-100 text-slate-600 border-slate-200",
-  TRACE: "bg-slate-100 text-slate-500 border-slate-200",
-  UNKNOWN: "bg-slate-100 text-slate-500 border-slate-200",
+  DEBUG: "bg-[#14140F]/5 text-[#14140F]/70 border-[#14140F]/10",
+  TRACE: "bg-[#14140F]/5 text-[#14140F]/55 border-[#14140F]/10",
+  UNKNOWN: "bg-[#14140F]/5 text-[#14140F]/55 border-[#14140F]/10",
 };
 
 export default function LogAnalyzer() {
@@ -172,27 +172,27 @@ export default function LogAnalyzer() {
   const shown = filterResult?.matched.slice(0, RENDER_CAP) ?? [];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor="log-input" className="text-sm font-medium text-slate-700">
+        <label htmlFor="log-input" className="text-sm font-medium text-[#14140F]/80">
           Log dump
         </label>
         <div className="flex items-center gap-3">
           <button
             type="button"
-            className="text-xs font-medium text-emerald-700 hover:text-emerald-800"
+            className="text-xs font-medium text-[#0B6650] hover:text-[#094F3E]"
             onClick={() => updateRawInput(SAMPLE_TEXT)}
           >
             Load stack trace sample
           </button>
           <button
             type="button"
-            className="text-xs font-medium text-emerald-700 hover:text-emerald-800"
+            className="text-xs font-medium text-[#0B6650] hover:text-[#094F3E]"
             onClick={() => updateRawInput(SAMPLE_JSONL)}
           >
             Load JSON Lines sample
           </button>
-          <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-emerald-700 hover:text-emerald-800">
+          <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-[#0B6650] hover:text-[#094F3E]">
             <Upload size={12} />
             Upload file
             <input type="file" accept="*" className="sr-only" onChange={handleUpload} />
@@ -201,7 +201,7 @@ export default function LogAnalyzer() {
       </div>
       <textarea
         id="log-input"
-        className="h-48 w-full resize-none rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="h-48 w-full resize-none rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] p-3 font-mono text-xs text-[#14140F]/90 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
         placeholder="Paste a raw log dump — plain-text stack traces or JSON Lines…"
         value={rawInput}
         onChange={(e) => updateRawInput(e.target.value)}
@@ -210,7 +210,7 @@ export default function LogAnalyzer() {
 
       {parsed && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-slate-500">Detected format:</span>
+          <span className="text-[#14140F]/55">Detected format:</span>
           {(["text", "jsonl"] as LogFormat[]).map((f) => (
             <button
               key={f}
@@ -218,8 +218,8 @@ export default function LogAnalyzer() {
               onClick={() => updateFormatOverride(f)}
               className={`rounded-full border px-2.5 py-1 font-medium ${
                 (formatOverride ?? parsed.format) === f
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                  : "border-slate-200 text-slate-500 hover:bg-slate-50"
+                  ? "border-[#0E7A5F]/40 bg-[#0E7A5F]/10 text-[#0B6650]"
+                  : "border-[#14140F]/10 text-[#14140F]/55 hover:bg-[#14140F]/[0.03]"
               }`}
             >
               {f === "text" ? "Plain text" : "JSON Lines"}
@@ -229,7 +229,7 @@ export default function LogAnalyzer() {
             <button
               type="button"
               onClick={() => updateFormatOverride(null)}
-              className="text-slate-400 underline hover:text-slate-600"
+              className="text-[#14140F]/45 underline hover:text-[#14140F]/70"
             >
               Reset to auto-detect
             </button>
@@ -244,7 +244,7 @@ export default function LogAnalyzer() {
               key={level}
               type="button"
               onClick={() => toggleLevel(level)}
-              className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-opacity ${LEVEL_CHIP_CLASSES[level]} ${
+              className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-opacity ${LEVEL_CHIP_CLASSES[level]} ${
                 selectedLevels.size > 0 && !selectedLevels.has(level) ? "opacity-40" : ""
               }`}
             >
@@ -255,7 +255,7 @@ export default function LogAnalyzer() {
             <button
               type="button"
               onClick={() => setSelectedLevels(new Set())}
-              className="text-xs font-medium text-slate-500 underline hover:text-slate-700"
+              className="text-xs font-medium text-[#14140F]/55 underline hover:text-[#14140F]/80"
             >
               Clear filters
             </button>
@@ -269,23 +269,23 @@ export default function LogAnalyzer() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search keyword or pattern…"
-          className="min-w-[220px] flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="min-w-[220px] flex-1 rounded-lg border border-[#14140F]/15 bg-[#FAF9F5] px-3 py-2 font-mono text-sm text-[#14140F]/90 focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
         />
-        <label className="flex items-center gap-1.5 text-sm text-slate-700">
+        <label className="flex items-center gap-1.5 text-sm text-[#14140F]/80">
           <input
             type="checkbox"
             checked={isRegex}
             onChange={(e) => setIsRegex(e.target.checked)}
-            className="accent-emerald-600"
+            className="accent-[#0E7A5F]"
           />
           Use regex
         </label>
-        <label className="flex items-center gap-1.5 text-sm text-slate-700">
+        <label className="flex items-center gap-1.5 text-sm text-[#14140F]/80">
           <input
             type="checkbox"
             checked={caseSensitive}
             onChange={(e) => setCaseSensitive(e.target.checked)}
-            className="accent-emerald-600"
+            className="accent-[#0E7A5F]"
           />
           Case sensitive
         </label>
@@ -298,7 +298,7 @@ export default function LogAnalyzer() {
       )}
 
       {isAnalyzing && (
-        <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
+        <p className="mt-4 flex items-center gap-2 text-sm text-[#14140F]/55">
           <Loader2 size={14} className="animate-spin" />
           Analyzing…
         </p>
@@ -307,7 +307,7 @@ export default function LogAnalyzer() {
       {!isAnalyzing && parsed && filterResult && !filterResult.error && (
         <div className="mt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-medium text-slate-700">
+            <p className="text-sm font-medium text-[#14140F]/80">
               {filterResult.total} of {parsed.entries.length} entries match
             </p>
             <div className="flex items-center gap-3">
@@ -315,7 +315,7 @@ export default function LogAnalyzer() {
                 type="button"
                 disabled={shown.length === 0}
                 onClick={copyShown}
-                className="flex items-center gap-1 text-xs font-medium text-emerald-700 hover:text-emerald-800 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex items-center gap-1 text-xs font-medium text-[#0B6650] hover:text-[#094F3E] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? "Copied" : "Copy shown"}
@@ -324,7 +324,7 @@ export default function LogAnalyzer() {
                 type="button"
                 disabled={filterResult.total === 0}
                 onClick={downloadAll}
-                className="flex items-center gap-1 text-xs font-medium text-emerald-700 hover:text-emerald-800 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="flex items-center gap-1 text-xs font-medium text-[#0B6650] hover:text-[#094F3E] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
               >
                 <Download size={12} />
                 Download all
@@ -343,19 +343,19 @@ export default function LogAnalyzer() {
             {shown.map((entry: LogEntry) => {
               const segments = buildSegments(entry.raw, debouncedQuery, isRegex, caseSensitive);
               return (
-                <li key={entry.id} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <li key={entry.id} className="rounded-lg border border-[#14140F]/10 bg-[#FAF9F5] p-3">
                   <div className="mb-1 flex items-center gap-2">
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${LEVEL_CHIP_CLASSES[entry.level]}`}
+                      className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${LEVEL_CHIP_CLASSES[entry.level]}`}
                     >
                       {entry.level}
                     </span>
-                    <span className="text-[11px] text-slate-400">line {entry.startLine}</span>
+                    <span className="text-[11px] text-[#14140F]/45">line {entry.startLine}</span>
                   </div>
-                  <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-slate-800">
+                  <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-[#14140F]/90">
                     {segments.map((part, i) =>
                       part.isMatch ? (
-                        <mark key={i} className="rounded bg-emerald-200 px-0.5 text-slate-900">
+                        <mark key={i} className="rounded bg-[#0E7A5F]/25 px-0.5 text-[#14140F]">
                           {part.text}
                         </mark>
                       ) : (

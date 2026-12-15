@@ -80,7 +80,7 @@ export default function Md5VsSha256GuidePage() {
       </p>
       <p>
         Our{" "}
-        <Link href="/tools/hash-generator" className="font-medium text-[#4438CA] hover:underline">
+        <Link href="/tools/hash-generator" className="font-medium text-[#0E7A5F] hover:underline">
           Hash Generator
         </Link>{" "}
         computes MD5, SHA-1, SHA-256, and SHA-512 for any text or file instantly in your browser.

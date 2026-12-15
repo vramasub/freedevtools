@@ -137,17 +137,11 @@ export default function HeroDemo() {
     };
   }, [index, reducedMotion]);
 
-  const frame = frames[index];
   const displayFrame = frames[displayIndex];
   const monoStyle = { fontFamily: "var(--font-jetbrains-mono)" };
 
   return (
     <div className="relative w-full max-w-md">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-10 -z-10 rounded-[2.5rem] opacity-25 blur-3xl transition-colors duration-500"
-        style={{ backgroundColor: frame.accent }}
-      />
       <div className="w-full overflow-hidden rounded-2xl border border-[#14140F]/10 bg-white shadow-[0_1px_0_rgba(0,0,0,0.04),0_24px_48px_-28px_rgba(20,20,15,0.35)]">
         <div className="flex items-center gap-1.5 border-b border-[#14140F]/10 px-4 py-3">
           {frames.map((f, i) => (
@@ -156,7 +150,7 @@ export default function HeroDemo() {
               type="button"
               aria-label={`Show ${f.tool} example`}
               onClick={() => setIndex(i)}
-              className="h-2 w-2 rounded-full transition-opacity"
+              className="h-2 w-2 rounded-full transition-opacity before:absolute before:-inset-2 relative"
               style={{ backgroundColor: f.accent, opacity: i === index ? 1 : 0.25 }}
             />
           ))}
@@ -175,7 +169,7 @@ export default function HeroDemo() {
           style={{ ...monoStyle, opacity: swapping ? 0 : 1 }}
         >
           <div>
-            <div className="text-[11px] uppercase tracking-wide text-[#14140F]/40">
+            <div className="text-xs text-[#14140F]/45">
               {displayFrame.inputLabel}
             </div>
             <pre className="mt-1 whitespace-pre-wrap break-words text-[#14140F]">{displayFrame.input}</pre>
@@ -186,7 +180,7 @@ export default function HeroDemo() {
             <span className="h-px flex-1 bg-[#14140F]/10" />
           </div>
           <div>
-            <div className="text-[11px] uppercase tracking-wide text-[#14140F]/40">
+            <div className="text-xs text-[#14140F]/45">
               {displayFrame.outputLabel}
             </div>
             <pre className="mt-1 whitespace-pre-wrap break-words font-medium text-[#14140F]/40">

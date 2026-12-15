@@ -96,7 +96,7 @@ export default function LoremIpsum() {
             max={100}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="mt-1 w-24 rounded-lg border border-[#14140F]/15 px-3 py-1.5 text-sm focus:border-[#BE185D] focus:outline-none focus:ring-1 focus:ring-[#BE185D]"
+            className="mt-1 w-24 rounded-lg border border-[#14140F]/15 px-3 py-1.5 text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
           />
         </div>
         <div>
@@ -107,7 +107,7 @@ export default function LoremIpsum() {
             id="li-unit"
             value={unit}
             onChange={(e) => setUnit(e.target.value as Unit)}
-            className="mt-1 rounded-lg border border-[#14140F]/15 px-3 py-1.5 text-sm focus:border-[#BE185D] focus:outline-none focus:ring-1 focus:ring-[#BE185D]"
+            className="mt-1 rounded-lg border border-[#14140F]/15 px-3 py-1.5 text-sm focus:border-[#0E7A5F] focus:outline-none focus:ring-1 focus:ring-[#0E7A5F]"
           >
             <option value="paragraphs">Paragraphs</option>
             <option value="sentences">Sentences</option>
@@ -119,14 +119,14 @@ export default function LoremIpsum() {
             type="checkbox"
             checked={startWithLorem}
             onChange={(e) => setStartWithLorem(e.target.checked)}
-            className="h-4 w-4 rounded border-[#14140F]/30 accent-[#BE185D]"
+            className="h-4 w-4 rounded border-[#14140F]/30 accent-[#0E7A5F]"
           />
           Start with &ldquo;Lorem ipsum…&rdquo;
         </label>
         <button
           type="button"
           onClick={handleGenerate}
-          className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-semibold text-[#FAF9F5] hover:bg-[#14140F]/85"
+          className="flex items-center gap-2 rounded-lg bg-[#14140F] px-5 py-2.5 text-sm font-medium text-[#FAF9F5] hover:bg-[#14140F]/85"
         >
           <RefreshCw size={16} />
           Generate
@@ -138,7 +138,7 @@ export default function LoremIpsum() {
           <button
             type="button"
             onClick={copy}
-            className="flex items-center gap-1 text-xs font-medium text-[#BE185D] hover:opacity-80"
+            className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:opacity-80"
           >
             {copied ? <Check size={12} /> : <Copy size={12} />}
             {copied ? "Copied" : "Copy"}
@@ -146,7 +146,7 @@ export default function LoremIpsum() {
           <button
             type="button"
             onClick={() => downloadText(output, "lorem-ipsum.txt")}
-            className="flex items-center gap-1 text-xs font-medium text-[#BE185D] hover:opacity-80"
+            className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:opacity-80"
           >
             <Download size={12} />
             Download

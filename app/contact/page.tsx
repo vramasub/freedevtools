@@ -15,7 +15,7 @@ const bodyFont = { fontFamily: "var(--font-ibm-plex-sans)" };
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6" style={bodyFont}>
-      <h1 className="text-3xl font-semibold tracking-tight text-[#14140F]" style={displayFont}>
+      <h1 className="text-3xl font-medium tracking-tight text-[#14140F]" style={displayFont}>
         Contact
       </h1>
       <p className="mt-4 text-base leading-7 text-[#14140F]/70">

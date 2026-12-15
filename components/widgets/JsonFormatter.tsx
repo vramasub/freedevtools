@@ -43,19 +43,19 @@ export default function JsonFormatter() {
     <div className="rounded-xl border border-[#14140F]/10 bg-white p-4 sm:p-6">
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <div className="mb-1.5 flex items-center justify-between">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3">
             <label htmlFor="converter-input" className="text-sm font-medium text-[#14140F]/80">
               JSON input
             </label>
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650]"
+                className="min-h-9 px-1 text-sm font-medium text-[#0B6650] hover:text-[#14140F]"
                 onClick={() => setInput(SAMPLE)}
               >
                 Load sample
               </button>
-              <label className="flex cursor-pointer items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650]">
+              <label className="flex min-h-9 cursor-pointer items-center gap-1 px-1 text-sm focus-within:outline-2 font-medium text-[#0B6650] hover:text-[#14140F]">
                 <Upload size={12} />
                 Upload file
                 <input
@@ -78,7 +78,7 @@ export default function JsonFormatter() {
         </div>
 
         <div>
-          <div className="mb-1.5 flex items-center justify-between">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3">
             <label htmlFor="converter-output" className="text-sm font-medium text-[#14140F]/80">
               Formatted output
             </label>
@@ -87,7 +87,7 @@ export default function JsonFormatter() {
                 type="button"
                 disabled={!output}
                 onClick={handleCopy}
-                className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
+                className="flex min-h-9 items-center gap-1 px-1 text-sm font-medium text-[#0B6650] hover:text-[#14140F] disabled:cursor-not-allowed disabled:text-[#14140F]/45"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? "Copied" : "Copy"}
@@ -96,7 +96,7 @@ export default function JsonFormatter() {
                 type="button"
                 disabled={!output}
                 onClick={() => downloadText(output, "formatted.json", "application/json")}
-                className="flex items-center gap-1 text-xs font-medium text-[#0E7A5F] hover:text-[#0B6650] disabled:cursor-not-allowed disabled:text-[#14140F]/30"
+                className="flex min-h-9 items-center gap-1 px-1 text-sm font-medium text-[#0B6650] hover:text-[#14140F] disabled:cursor-not-allowed disabled:text-[#14140F]/45"
               >
                 <Download size={12} />
                 Download

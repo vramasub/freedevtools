@@ -14,7 +14,7 @@ export default function JsonToXmlPage() {
       intro="Some legacy systems, SOAP-based APIs, and enterprise integrations still require XML rather than JSON. This free JSON to XML converter takes a JSON object and produces well-formed, properly indented XML you can use directly. Use &quot;@_&quot;-prefixed keys in your JSON to control which values become XML attributes rather than child elements, giving you control over the output structure. The conversion runs entirely in your browser, so JSON data — including anything sensitive — is never sent to a server."
       steps={[
         "Paste your JSON into the left box, or upload a .json file.",
-        "Click Convert.",
+        "The result updates as you type.",
         "Copy the XML output or download it as an .xml file.",
       ]}
       faq={[

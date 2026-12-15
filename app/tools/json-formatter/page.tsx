@@ -26,7 +26,7 @@ export default function JsonFormatterPage() {
         {
           question: "Does formatting change the data?",
           answer:
-            "No — formatting only changes whitespace and indentation. The underlying keys, values, and structure are unchanged.",
+            "No. Only whitespace and indentation change. Large integers and numbers such as 1.50 are kept exactly as written.",
         },
         {
           question: "What's the difference between formatting and minifying?",

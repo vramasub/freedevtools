@@ -14,7 +14,7 @@ export default function Base64Page() {
       intro="Base64 is a way of representing binary or text data using only printable ASCII characters, which makes it safe to embed in places that don't handle raw binary well — URLs, JSON payloads, HTML, email attachments, and data URIs for images. This free tool encodes plain text to Base64 or decodes Base64 back to readable text, correctly handling Unicode characters like emoji and accented letters rather than corrupting them. It's commonly used to decode a Base64-encoded JWT segment, inspect an API token, or prepare a string for embedding in a URL — all processed entirely in your browser."
       steps={[
         "Paste text into the input box.",
-        "Click Convert.",
+        "The result updates as you type.",
         "Copy the result or download it as a text file.",
       ]}
       faq={[

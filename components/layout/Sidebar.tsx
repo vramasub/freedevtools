@@ -95,6 +95,8 @@ export default function Sidebar() {
           { href: "/guides", label: "Guides" },
           { href: "/about", label: "About" },
           { href: "/contact", label: "Contact" },
+          { href: "/privacy-policy", label: "Privacy policy" },
+          { href: "/terms-of-service", label: "Terms of service" },
         ].map((l) => (
           <Link
             key={l.href}

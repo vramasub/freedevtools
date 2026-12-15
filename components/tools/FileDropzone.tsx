@@ -39,8 +39,8 @@ export default function FileDropzone({
       className={clsx(
         "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
         isDragging
-          ? "border-[#0E7A5F] bg-[#0E7A5F]/10"
-          : "border-[#14140F]/15 bg-[#FAF9F5] hover:border-[#0E7A5F]/50 hover:bg-[#0E7A5F]/5"
+          ? "border-[#0E7A5F] bg-[#0E7A5F]/5"
+          : "border-[#14140F]/15 bg-[#FAF9F5] hover:border-[#0E7A5F] hover:bg-[#0E7A5F]/5"
       )}
       onClick={() => inputRef.current?.click()}
       onKeyDown={(e) => {

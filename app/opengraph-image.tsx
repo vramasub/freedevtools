@@ -19,15 +19,16 @@ export default function Image() {
           backgroundColor: "#FAF9F5",
         }}
       >
-        {/* Same mark as components/layout/LogoMark.tsx and app/icon.svg */}
-        <svg width="72" height="72" viewBox="0 0 20 20">
-          <path d="M2 2h8a8 8 0 0 1 8 8v8H2z" fill="#14140F" />
+        {/* Same bracket mark as components/layout/Logo.tsx and app/icon.svg */}
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
+          <path d="M8 4H4v16h4M16 4h4v16h-4" stroke="#14140F" strokeWidth="2.2" />
+          <rect x="9" y="9" width="6" height="6" rx="1" fill="#0E7A5F" />
         </svg>
         <div
           style={{
             display: "flex",
             marginTop: "36px",
-            fontSize: 108,
+            fontSize: 84,
             fontWeight: 500,
             letterSpacing: "-0.03em",
             color: "#14140F",
@@ -39,7 +40,7 @@ export default function Image() {
           {siteConfig.tagline}
         </div>
         <div style={{ display: "flex", marginTop: "48px", fontSize: 26, color: "#14140F66" }}>
-          Convert anything. Upload nothing.
+          Convert your files. Upload nothing
         </div>
       </div>
     ),

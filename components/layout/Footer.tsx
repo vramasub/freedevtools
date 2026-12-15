@@ -2,7 +2,6 @@ import Link from "next/link";
 import { categoryLabels, categoryOrder, getToolsByCategory } from "@/lib/tools-registry";
 import { siteConfig } from "@/lib/site-config";
 import { fonts } from "@/lib/theme";
-import LogoMark from "./LogoMark";
 
 const companyLinks = [
   { href: "/about", label: "About" },
@@ -53,7 +52,6 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex items-center gap-2 border-t border-[#14140F]/10 pt-6 text-sm text-[#14140F]/45">
-          <LogoMark size={14} />
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>

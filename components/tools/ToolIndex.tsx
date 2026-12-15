@@ -34,7 +34,7 @@ export default function ToolIndex({ headingLevel = "h2" }: { headingLevel?: "h2"
                         {tool.tag}
                       </span>
                     </span>
-                    <span className="text-sm leading-6 text-[#14140F]/60">{tool.blurb}</span>
+                    <span className="text-sm leading-6 text-[#14140F]/60">{tool.summary}</span>
                   </Link>
                 </li>
               ))}

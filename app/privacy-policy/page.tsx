@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/privacy-policy",
 });
 
-const EFFECTIVE_DATE = "August 1, 2026";
+const EFFECTIVE_DATE = "November 23, 2026";
 
 const displayFont = { fontFamily: "var(--font-space-grotesk)" };
 const bodyFont = { fontFamily: "var(--font-ibm-plex-sans)" };
@@ -65,10 +65,11 @@ export default function PrivacyPolicyPage() {
             Advertising
           </h2>
           <p className="mt-2">
-            This site is supported by advertising served through Google AdSense. Google and its
-            partners may use cookies and similar technologies to serve ads based on your prior
-            visits to this or other websites. You can learn more about how Google uses data and
-            manage your ad personalization settings at{" "}
+            This site may be supported by advertising served through third-party advertising
+            partners, such as Google AdSense. These partners may use cookies and similar
+            technologies to serve and measure ads based on your prior visits to this or other
+            websites. You can learn more about how Google uses data and manage your ad
+            personalization settings at{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites"
               className="font-medium text-[#0E7A5F] hover:underline"
@@ -79,7 +80,7 @@ export default function PrivacyPolicyPage() {
             </a>
             . If you are located in the European Economic Area or the United Kingdom, you may be
             shown a consent request managing how these technologies are used, in line with
-            Google&apos;s EU User Consent Policy.
+            applicable EU user consent requirements.
           </p>
         </section>
 

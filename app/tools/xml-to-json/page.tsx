@@ -14,7 +14,7 @@ export default function XmlToJsonPage() {
       intro="XML is still common in enterprise systems, SOAP APIs, RSS feeds, and older configuration formats, but modern JavaScript and most REST APIs work in JSON. This free XML to JSON converter parses your XML and produces equivalent JSON, preserving element attributes as separate keys so you don't lose information in the conversion. It's useful for debugging an XML API response, migrating legacy XML data into a JSON-based system, or just making XML easier to read. As with every tool here, conversion happens entirely in your browser — your XML document is never uploaded to a server."
       steps={[
         "Paste your XML into the left box, or upload an .xml file.",
-        "Click Convert.",
+        "The result updates as you type.",
         "Copy the JSON output or download it as a .json file.",
       ]}
       faq={[
